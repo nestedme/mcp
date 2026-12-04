@@ -1,7 +1,7 @@
 {
   "name": "@nestedme/mcp-x",
   "version": "0.1.0",
-  "description": "MCP server for X. This version exposes server_status only.",
+  "description": "MCP server for X (Twitter) API v2 with tools, resources, and prompts.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {

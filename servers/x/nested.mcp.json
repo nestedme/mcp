@@ -2,7 +2,7 @@
   "name": "x",
   "serverName": "x",
   "version": "0.1.0",
-  "description": "MCP server for X. Manages posts and account reads.",
+  "description": "MCP server for X (Twitter) API v2. Implements tools, resources, and prompts across posts, timelines, users, relationships, engagement, lists, DMs, media, spaces, and trends.",
   "transport": "stdio",
   "runtime": {
     "command": "bunx",
@@ -15,7 +15,7 @@
     "required": {
       "env": ["X_ACCESS_TOKEN"]
     },
-    "help": "X_ACCESS_TOKEN is a user access token from the X developer portal."
+    "help": "Set X_ACCESS_TOKEN to an OAuth 2.0 user access token from the X developer portal. Optional env vars: X_BEARER_TOKEN, X_API_BASE_URL."
   },
   "env": {},
   "headers": {}
