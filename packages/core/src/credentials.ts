@@ -14,6 +14,35 @@ export function missingCredentialNames(
   return missing;
 }
 
+/** Reports whether each optional environment variable is set. Never returns values. */
+export function optionalCredentialStatus(
+  optionalEnv?: readonly string[],
+): Record<string, boolean> | undefined {
+  if (!optionalEnv || optionalEnv.length === 0) {
+    return undefined;
+  }
+  const status: Record<string, boolean> = {};
+  for (const name of optionalEnv) {
+    const value = process.env[name];
+    status[name] = value !== undefined && value.trim() !== "";
+  }
+  return status;
+}
+
+/** Replaces any non-empty secret values in a string with [REDACTED]. */
+export function redactSecrets(
+  text: string,
+  secrets: readonly (string | undefined)[],
+): string {
+  let output = text;
+  for (const secret of secrets) {
+    if (secret && secret.trim().length > 0) {
+      output = output.split(secret).join("[REDACTED]");
+    }
+  }
+  return output;
+}
+
 /**
  * Error result when a tool cannot call the platform yet.
  * Returns undefined when every required variable is set.

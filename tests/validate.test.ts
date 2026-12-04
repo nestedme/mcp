@@ -20,6 +20,29 @@ describe("definitionErrors", () => {
     expect(errors.join("\n")).toContain("lowercase id");
     expect(errors.join("\n")).toContain("reserved");
   });
+
+  it("validates optionalEnv names and rejects overlap with requiredEnv", () => {
+    expect(
+      definitionErrors({
+        ...validDefinition,
+        credentials: {
+          ...validDefinition.credentials,
+          optionalEnv: ["EXAMPLE_BASE_URL"],
+        },
+      }),
+    ).toEqual([]);
+
+    const errors = definitionErrors({
+      ...validDefinition,
+      credentials: {
+        ...validDefinition.credentials,
+        optionalEnv: ["EXAMPLE_TOKEN", "bad_name", "bad_name"],
+      },
+    });
+    expect(errors.join("\n")).toContain("UPPER_SNAKE_CASE");
+    expect(errors.join("\n")).toContain("duplicate");
+    expect(errors.join("\n")).toContain("requiredEnv");
+  });
 });
 
 describe("credentialError", () => {

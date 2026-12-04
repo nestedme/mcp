@@ -9,11 +9,18 @@ export type PlannedTool = {
 /** Environment variables a server needs. Never put secret values here. */
 export type CredentialSpec = {
   requiredEnv: readonly string[];
+  optionalEnv?: readonly string[];
   help: string;
 };
 
 /** Registers tools that call a platform API. */
 export type ToolRegistrar = (server: McpServer) => void;
+
+/** Registers MCP resources and resource templates. */
+export type ResourceRegistrar = (server: McpServer) => void;
+
+/** Registers MCP prompts. */
+export type PromptRegistrar = (server: McpServer) => void;
 
 /** One platform MCP server. */
 export type ServerDefinition = {
@@ -28,6 +35,10 @@ export type ServerDefinition = {
   plannedTools: readonly PlannedTool[];
   /** Register working tools. Omit this until the first tool exists. */
   registerTools?: ToolRegistrar;
+  /** Register working resources and resource templates. */
+  registerResources?: ResourceRegistrar;
+  /** Register working prompts. */
+  registerPrompts?: PromptRegistrar;
 };
 
 /** Text block returned to the model. */
@@ -43,6 +54,7 @@ export type ServerStatus = {
   title: string;
   ready: boolean;
   missingCredentials: string[];
+  optionalCredentials?: Record<string, boolean>;
   help: string;
   plannedTools: PlannedTool[];
 };

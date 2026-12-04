@@ -50,6 +50,23 @@ export function definitionErrors(definition: ServerDefinition): string[] {
     }
   }
 
+  const optionalEnv = definition.credentials.optionalEnv ?? [];
+  const optDupes = duplicates(optionalEnv);
+  if (optDupes.length > 0) {
+    errors.push(`duplicate optional credential names: ${optDupes.join(", ")}`);
+  }
+  const requiredSet = new Set(definition.credentials.requiredEnv);
+  for (const name of optionalEnv) {
+    if (!ENV_NAME.test(name)) {
+      errors.push(`optional credential name ${name} must be UPPER_SNAKE_CASE`);
+    }
+    if (requiredSet.has(name)) {
+      errors.push(
+        `optional credential ${name} must not repeat a name in requiredEnv`,
+      );
+    }
+  }
+
   const toolNames = definition.plannedTools.map((tool) => tool.name);
   const toolDupes = duplicates(toolNames);
   if (toolDupes.length > 0) {

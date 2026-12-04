@@ -1,7 +1,10 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod/v4";
-import { missingCredentialNames } from "./credentials.js";
+import {
+  missingCredentialNames,
+  optionalCredentialStatus,
+} from "./credentials.js";
 import type { ServerDefinition, ServerStatus } from "./types.js";
 import { assertDefinition } from "./validate.js";
 
@@ -10,12 +13,16 @@ export function serverStatus(definition: ServerDefinition): ServerStatus {
   const missingCredentials = missingCredentialNames(
     definition.credentials.requiredEnv,
   );
+  const optionalCredentials = optionalCredentialStatus(
+    definition.credentials.optionalEnv,
+  );
   return {
     name: definition.name,
     version: definition.version,
     title: definition.title,
     ready: missingCredentials.length === 0,
     missingCredentials,
+    ...(optionalCredentials !== undefined ? { optionalCredentials } : {}),
     help: definition.credentials.help,
     plannedTools: definition.plannedTools.map((tool) => ({ ...tool })),
   };
@@ -36,6 +43,12 @@ export function createServer(definition: ServerDefinition): McpServer {
       description:
         "Report the server name, version, missing credential names, and planned tools. This tool does not call the platform API and does not return secret values.",
       inputSchema: z.object({}),
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     async () => {
       return {
@@ -50,6 +63,8 @@ export function createServer(definition: ServerDefinition): McpServer {
   );
 
   definition.registerTools?.(server);
+  definition.registerResources?.(server);
+  definition.registerPrompts?.(server);
   return server;
 }
 
