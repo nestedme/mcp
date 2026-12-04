@@ -1,0 +1,41 @@
+{
+  "name": "@nestedme/mcp-linkedin",
+  "version": "0.1.0",
+  "description": "MCP server for LinkedIn. This version exposes server_status only.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcp-linkedin": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "nested.mcp.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nestedme/mcp.git",
+    "directory": "servers/linkedin"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@nestedme/mcp-core": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

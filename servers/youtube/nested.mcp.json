@@ -1,0 +1,22 @@
+{
+  "name": "youtube",
+  "serverName": "youtube",
+  "version": "0.1.0",
+  "description": "MCP server for YouTube. Manages channel reads and video metadata.",
+  "transport": "stdio",
+  "runtime": {
+    "command": "npx",
+    "args": ["-y", "@nestedme/mcp-youtube@0.1.0"],
+    "env": {
+      "YOUTUBE_ACCESS_TOKEN": "${YOUTUBE_ACCESS_TOKEN}"
+    }
+  },
+  "credentials": {
+    "required": {
+      "env": ["YOUTUBE_ACCESS_TOKEN"]
+    },
+    "help": "YOUTUBE_ACCESS_TOKEN is a Google access token that can access YouTube."
+  },
+  "env": {},
+  "headers": {}
+}

@@ -1,0 +1,22 @@
+{
+  "name": "x",
+  "serverName": "x",
+  "version": "0.1.0",
+  "description": "MCP server for X. Manages posts and account reads.",
+  "transport": "stdio",
+  "runtime": {
+    "command": "npx",
+    "args": ["-y", "@nestedme/mcp-x@0.1.0"],
+    "env": {
+      "X_ACCESS_TOKEN": "${X_ACCESS_TOKEN}"
+    }
+  },
+  "credentials": {
+    "required": {
+      "env": ["X_ACCESS_TOKEN"]
+    },
+    "help": "X_ACCESS_TOKEN is a user access token from the X developer portal."
+  },
+  "env": {},
+  "headers": {}
+}

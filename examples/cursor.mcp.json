@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "x": {
+      "command": "pnpm",
+      "args": [
+        "--dir",
+        "REPLACE_WITH_REPO_PATH",
+        "--filter",
+        "@nestedme/mcp-x",
+        "start"
+      ],
+      "env": {
+        "X_ACCESS_TOKEN": ""
+      }
+    },
+    "linkedin": {
+      "command": "pnpm",
+      "args": [
+        "--dir",
+        "REPLACE_WITH_REPO_PATH",
+        "--filter",
+        "@nestedme/mcp-linkedin",
+        "start"
+      ],
+      "env": {
+        "LINKEDIN_ACCESS_TOKEN": ""
+      }
+    },
+    "youtube": {
+      "command": "pnpm",
+      "args": [
+        "--dir",
+        "REPLACE_WITH_REPO_PATH",
+        "--filter",
+        "@nestedme/mcp-youtube",
+        "start"
+      ],
+      "env": {
+        "YOUTUBE_ACCESS_TOKEN": ""
+      }
+    }
+  }
+}
