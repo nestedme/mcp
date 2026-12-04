@@ -1,40 +1,22 @@
 {
   "mcpServers": {
     "x": {
-      "command": "pnpm",
-      "args": [
-        "--dir",
-        "REPLACE_WITH_REPO_PATH",
-        "--filter",
-        "@nestedme/mcp-x",
-        "start"
-      ],
+      "command": "bun",
+      "args": ["REPLACE_WITH_REPO_PATH/servers/x/src/index.ts"],
       "env": {
         "X_ACCESS_TOKEN": ""
       }
     },
     "linkedin": {
-      "command": "pnpm",
-      "args": [
-        "--dir",
-        "REPLACE_WITH_REPO_PATH",
-        "--filter",
-        "@nestedme/mcp-linkedin",
-        "start"
-      ],
+      "command": "bun",
+      "args": ["REPLACE_WITH_REPO_PATH/servers/linkedin/src/index.ts"],
       "env": {
         "LINKEDIN_ACCESS_TOKEN": ""
       }
     },
     "youtube": {
-      "command": "pnpm",
-      "args": [
-        "--dir",
-        "REPLACE_WITH_REPO_PATH",
-        "--filter",
-        "@nestedme/mcp-youtube",
-        "start"
-      ],
+      "command": "bun",
+      "args": ["REPLACE_WITH_REPO_PATH/servers/youtube/src/index.ts"],
       "env": {
         "YOUTUBE_ACCESS_TOKEN": ""
       }

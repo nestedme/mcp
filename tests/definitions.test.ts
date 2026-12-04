@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { definitionErrors } from "../packages/core/src/index.js";
 import { definition as linkedin } from "../servers/linkedin/src/definition.js";
 import { definition as x } from "../servers/x/src/definition.js";
@@ -9,7 +9,7 @@ const servers = [x, linkedin, youtube];
 describe("platform definitions", () => {
   it("accepts every platform definition", () => {
     for (const definition of servers) {
-      expect(definitionErrors(definition), definition.name).toEqual([]);
+      expect(definitionErrors(definition)).toEqual([]);
     }
   });
 

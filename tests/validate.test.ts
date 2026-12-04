@@ -1,8 +1,9 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "bun:test";
 import {
   credentialError,
   definitionErrors,
 } from "../packages/core/src/index.js";
+import { withEnv } from "./env.js";
 import { validDefinition } from "./fixture.js";
 
 describe("definitionErrors", () => {
@@ -22,20 +23,18 @@ describe("definitionErrors", () => {
 });
 
 describe("credentialError", () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
+  it("reports the missing name and hides the value", async () => {
+    await withEnv("EXAMPLE_TOKEN", "", async () => {
+      const result = credentialError(validDefinition.credentials);
+      expect(result?.isError).toBe(true);
+      expect(result?.content[0].text).toContain("EXAMPLE_TOKEN");
+      expect(result?.content[0].text).not.toContain("super-secret-value");
+    });
   });
 
-  it("reports the missing name and hides the value", () => {
-    vi.stubEnv("EXAMPLE_TOKEN", "");
-    const result = credentialError(validDefinition.credentials);
-    expect(result?.isError).toBe(true);
-    expect(result?.content[0].text).toContain("EXAMPLE_TOKEN");
-    expect(result?.content[0].text).not.toContain("super-secret-value");
-  });
-
-  it("returns undefined when the token is set", () => {
-    vi.stubEnv("EXAMPLE_TOKEN", "super-secret-value");
-    expect(credentialError(validDefinition.credentials)).toBeUndefined();
+  it("returns undefined when the token is set", async () => {
+    await withEnv("EXAMPLE_TOKEN", "super-secret-value", () => {
+      expect(credentialError(validDefinition.credentials)).toBeUndefined();
+    });
   });
 });

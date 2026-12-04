@@ -13,7 +13,7 @@ Set `LINKEDIN_ACCESS_TOKEN` to a member access token from the LinkedIn developer
 From the repository root:
 
 ```bash
-pnpm --filter @nestedme/mcp-linkedin start
+bun run --filter @nestedme/mcp-linkedin start
 ```
 
 The process waits for an agent. It writes MCP messages on stdout. It writes logs on stderr.

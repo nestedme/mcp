@@ -31,15 +31,15 @@ The servers below do not call X, LinkedIn, or YouTube yet. Each server starts an
 
 ## Requirements
 
-Install Node.js 22 or later. The repository pins pnpm 12 through the `packageManager` field.
+Install Bun 1.4.5 or later. This repository pins that version in `.bun-version`.
 
 ## Run a server on your machine
 
 From the repository root:
 
 ```bash
-pnpm install
-pnpm --filter @nestedme/mcp-x start
+bun install
+bun run --filter @nestedme/mcp-x start
 ```
 
 Replace `@nestedme/mcp-x` with the package you want. The process waits for an agent.
@@ -60,7 +60,7 @@ Copy `servers/<name>/nested.mcp.json` to `mcp/<name>.json` in the pack.
 
 The document uses `${X_ACCESS_TOKEN}` and the other credential names. Nested asks for those variables. Do not put a token in the JSON file.
 
-The pack document runs `npx` with the npm package name. These packages are not on npm yet. Publish them before you install the pack in an agent.
+The pack document runs `bunx` with the package name. These packages are not published yet. The host needs Bun. Publish the packages before you install the pack in an agent.
 
 ## Add a server
 
@@ -69,7 +69,7 @@ Read [docs/adding-a-server.md](docs/adding-a-server.md).
 ## Checks
 
 ```bash
-pnpm check
+bun run check
 ```
 
 This command lints, typechecks, tests, and builds every package.

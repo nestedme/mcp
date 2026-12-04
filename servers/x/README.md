@@ -13,7 +13,7 @@ Set `X_ACCESS_TOKEN` to a user access token from the X developer portal.
 From the repository root:
 
 ```bash
-pnpm --filter @nestedme/mcp-x start
+bun run --filter @nestedme/mcp-x start
 ```
 
 The process waits for an agent. It writes MCP messages on stdout. It writes logs on stderr.

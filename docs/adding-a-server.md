@@ -13,10 +13,10 @@ Copy `servers/x` when you add a platform. Keep one package for one platform.
 7. Edit `README.md`.
 8. Add a row to the server table in the repository `README.md`.
 9. Add the server to the stdio test in `tests/stdio.test.ts`.
-10. Run `pnpm install` from the repository root.
-11. Run `pnpm check`.
+10. Run `bun install` from the repository root.
+11. Run `bun run check`.
 
-`packages/*` and `servers/*` are already workspace members. You do not edit `pnpm-workspace.yaml` for a new server.
+`packages/*` and `servers/*` are workspace members in the root `package.json`. You do not add a path for a new server.
 
 ## Credential rules
 
@@ -98,6 +98,6 @@ Keep `server_status`. It stays useful after the other tools exist.
 
 ## Publish later
 
-Each server package has `publishConfig.access` set to `public`. Publish from that package directory when the npm scope `@nestedme` exists.
+Each server package has `publishConfig.access` set to `public`. Publish with `bun publish` from that package directory when the `@nestedme` scope exists. The package goes to the npm registry.
 
 The Nested pack file pins the version, for example `@nestedme/mcp-x@0.1.0`. Bump the package version and the pack file together.

@@ -13,7 +13,7 @@ Set `YOUTUBE_ACCESS_TOKEN` to a Google access token that can access YouTube.
 From the repository root:
 
 ```bash
-pnpm --filter @nestedme/mcp-youtube start
+bun run --filter @nestedme/mcp-youtube start
 ```
 
 The process waits for an agent. It writes MCP messages on stdout. It writes logs on stderr.

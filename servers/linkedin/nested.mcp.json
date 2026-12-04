@@ -5,8 +5,8 @@
   "description": "MCP server for LinkedIn. Manages posts and profile reads.",
   "transport": "stdio",
   "runtime": {
-    "command": "npx",
-    "args": ["-y", "@nestedme/mcp-linkedin@0.1.0"],
+    "command": "bunx",
+    "args": ["@nestedme/mcp-linkedin@0.1.0"],
     "env": {
       "LINKEDIN_ACCESS_TOKEN": "${LINKEDIN_ACCESS_TOKEN}"
     }

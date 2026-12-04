@@ -5,8 +5,8 @@
   "description": "MCP server for X. Manages posts and account reads.",
   "transport": "stdio",
   "runtime": {
-    "command": "npx",
-    "args": ["-y", "@nestedme/mcp-x@0.1.0"],
+    "command": "bunx",
+    "args": ["@nestedme/mcp-x@0.1.0"],
     "env": {
       "X_ACCESS_TOKEN": "${X_ACCESS_TOKEN}"
     }

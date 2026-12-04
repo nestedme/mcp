@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "bun": ">=1.4.5"
   },
   "bin": {
     "mcp-youtube": "dist/index.js"
@@ -25,7 +25,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "tsx src/index.ts",
+    "start": "bun src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
@@ -35,7 +35,6 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
-    "tsx": "4.23.15",
     "typescript": "7.0.2"
   }
 }

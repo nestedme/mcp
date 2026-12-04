@@ -2,25 +2,27 @@
   "name": "@nestedme/mcp",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "bun@1.4.5",
   "engines": {
-    "node": ">=22"
+    "bun": ">=1.4.5"
   },
+  "workspaces": [
+    "packages/*",
+    "servers/*"
+  ],
   "scripts": {
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "pnpm --filter @nestedme/mcp-core build && tsc -p tsconfig.json --noEmit",
-    "pretest": "pnpm --filter @nestedme/mcp-core build",
-    "test": "vitest run",
-    "build": "pnpm --filter @nestedme/mcp-core --filter @nestedme/mcp-x --filter @nestedme/mcp-linkedin --filter @nestedme/mcp-youtube build",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "typecheck": "bun run --filter @nestedme/mcp-core build && tsc -p tsconfig.json --noEmit",
+    "test": "bun run --filter @nestedme/mcp-core build && bun test tests",
+    "build": "bun run --filter '@nestedme/mcp-*' build",
+    "check": "bun run lint && bun run typecheck && bun run test && bun run build"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@modelcontextprotocol/client": "2.4.0",
+    "@types/bun": "1.4.5",
     "@types/node": "26.6.11",
-    "tsx": "4.23.15",
-    "typescript": "7.0.2",
-    "vitest": "5.1.2"
+    "typescript": "7.0.2"
   }
 }

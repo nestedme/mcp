@@ -5,7 +5,7 @@ Read [docs/adding-a-server.md](docs/adding-a-server.md) before you add a platfor
 Run the checks from the repository root:
 
 ```bash
-pnpm check
+bun run check
 ```
 
 Do not commit access tokens, refresh tokens, or client secrets.

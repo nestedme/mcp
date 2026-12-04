@@ -1,13 +1,12 @@
+import { describe, expect, it } from "bun:test";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
-import { describe, expect, it } from "vitest";
 import type { ServerStatus } from "../packages/core/src/index.js";
 import { textOf } from "./harness.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const tsx = path.join(root, "node_modules", ".bin", "tsx");
 
 const servers = [
   { entry: "servers/x/src/index.ts", envName: "X_ACCESS_TOKEN" },
@@ -27,14 +26,13 @@ function childEnv(name: string, value: string): Record<string, string> {
 }
 
 describe("stdio", () => {
-  it.each(servers)(
-    "$entry answers server_status",
-    async ({ entry, envName }) => {
+  for (const server of servers) {
+    it(`${server.entry} answers server_status`, async () => {
       const transport = new StdioClientTransport({
-        command: tsx,
-        args: [entry],
+        command: process.execPath,
+        args: [path.join(root, server.entry)],
         cwd: root,
-        env: childEnv(envName, "super-secret-value"),
+        env: childEnv(server.envName, "super-secret-value"),
         stderr: "pipe",
       });
       const client = new Client({
@@ -52,6 +50,6 @@ describe("stdio", () => {
       } finally {
         await client.close();
       }
-    },
-  );
+    });
+  }
 });
