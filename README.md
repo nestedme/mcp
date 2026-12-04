@@ -2,32 +2,30 @@
 
 This repository holds public MCP servers from Nested.
 
-An MCP server is a small program. An agent starts it and calls its tools.
+An MCP server is a small program. An agent starts it and calls its tools, reads its resources, and runs its prompts.
 
 Use a server in a Nested pack. You can also use the same server in Cursor, Claude, and other MCP hosts.
 
 Each server speaks MCP over stdio. Logs go to stderr. stdout is reserved for protocol messages.
 
-The servers below do not call X, LinkedIn, or YouTube yet. Each server starts and reports the credential names it will need. The `server_status` tool also lists the tools we plan to add.
-
 ## Servers
 
-| Directory          | Package                  | Command        | Credential              |
-| ------------------ | ------------------------ | -------------- | ----------------------- |
-| `servers/x`        | `@nestedme/mcp-x`        | `mcp-x`        | `X_ACCESS_TOKEN`        |
-| `servers/linkedin` | `@nestedme/mcp-linkedin` | `mcp-linkedin` | `LINKEDIN_ACCESS_TOKEN` |
-| `servers/youtube`  | `@nestedme/mcp-youtube`  | `mcp-youtube`  | `YOUTUBE_ACCESS_TOKEN`  |
+| Directory          | Package                  | Command        | Required Credential     | Status                                                               |
+| ------------------ | ------------------------ | -------------- | ----------------------- | -------------------------------------------------------------------- |
+| `servers/x`        | `@nestedme/mcp-x`        | `mcp-x`        | `X_ACCESS_TOKEN`        | 89 X API v2 tools, 7 resources, 6 resource templates, 8 prompts      |
+| `servers/linkedin` | `@nestedme/mcp-linkedin` | `mcp-linkedin` | `LINKEDIN_ACCESS_TOKEN` | 66 LinkedIn REST tools, 5 resources, 6 resource templates, 8 prompts |
+| `servers/youtube`  | `@nestedme/mcp-youtube`  | `mcp-youtube`  | `YOUTUBE_ACCESS_TOKEN`  | Starter (`server_status` only)                                       |
 
 ## Layout
 
-| Path                               | Role                                                             |
-| ---------------------------------- | ---------------------------------------------------------------- |
-| `packages/core`                    | Shared startup, credential checks, and the `server_status` tool. |
-| `servers/<name>`                   | One package for one platform.                                    |
-| `servers/<name>/src/definition.ts` | Name, credentials, and planned tools.                            |
-| `servers/<name>/nested.mcp.json`   | Nested pack document for that server.                            |
-| `docs/adding-a-server.md`          | Steps to add a platform or a tool.                               |
-| `examples/cursor.mcp.json`         | Local host configuration.                                        |
+| Path                               | Role                                                                         |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| `packages/core`                    | Shared startup, HTTP client, rate limits, credential checks, `server_status` |
+| `servers/<name>`                   | One package for one platform.                                                |
+| `servers/<name>/src/definition.ts` | Name, credentials, tools, resources, and prompts registration.               |
+| `servers/<name>/nested.mcp.json`   | Nested pack document for that server.                                        |
+| `docs/adding-a-server.md`          | Steps to add a platform or a tool.                                           |
+| `examples/cursor.mcp.json`         | Local host configuration.                                                    |
 
 ## Requirements
 
@@ -42,13 +40,13 @@ bun install
 bun run --filter @nestedme/mcp-x start
 ```
 
-Replace `@nestedme/mcp-x` with the package you want. The process waits for an agent.
+Replace `@nestedme/mcp-x` with `@nestedme/mcp-linkedin` or the package you want. The process waits for an agent.
 
 Set the access token in the host configuration. Do not commit the token.
 
 ## Check the status tool
 
-`server_status` returns the server name, the missing credential names, and the planned tools. It does not return secret values. It does not call the platform API.
+`server_status` returns the server name, the missing credential names, optional configuration flags, and any planned tools. It does not return secret values. It does not call the platform API.
 
 ## Use a server from a clone
 

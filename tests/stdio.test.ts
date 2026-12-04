@@ -9,9 +9,34 @@ import { textOf } from "./harness.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const servers = [
-  { entry: "servers/x/src/index.ts", envName: "X_ACCESS_TOKEN" },
-  { entry: "servers/linkedin/src/index.ts", envName: "LINKEDIN_ACCESS_TOKEN" },
-  { entry: "servers/youtube/src/index.ts", envName: "YOUTUBE_ACCESS_TOKEN" },
+  {
+    entry: "servers/x/src/index.ts",
+    envName: "X_ACCESS_TOKEN",
+    expectedTools: 90,
+    expectedResources: 7,
+    expectedTemplates: 6,
+    expectedPrompts: 8,
+    offlineResourceUri: "x://reference/query-operators",
+    samplePrompt: { name: "draft_post", arguments: { topic: "MCP" } },
+  },
+  {
+    entry: "servers/linkedin/src/index.ts",
+    envName: "LINKEDIN_ACCESS_TOKEN",
+    expectedTools: 67,
+    expectedResources: 5,
+    expectedTemplates: 6,
+    expectedPrompts: 8,
+    offlineResourceUri: "linkedin://reference/urns-and-scopes",
+    samplePrompt: { name: "draft_linkedin_post", arguments: { topic: "MCP" } },
+  },
+  {
+    entry: "servers/youtube/src/index.ts",
+    envName: "YOUTUBE_ACCESS_TOKEN",
+    expectedTools: 1,
+    expectedResources: 0,
+    expectedTemplates: 0,
+    expectedPrompts: 0,
+  },
 ];
 
 function childEnv(name: string, value: string): Record<string, string> {
@@ -27,7 +52,7 @@ function childEnv(name: string, value: string): Record<string, string> {
 
 describe("stdio", () => {
   for (const server of servers) {
-    it(`${server.entry} answers server_status`, async () => {
+    it(`${server.entry} answers MCP requests cleanly over stdio`, async () => {
       const transport = new StdioClientTransport({
         command: process.execPath,
         args: [path.join(root, server.entry)],
@@ -47,6 +72,34 @@ describe("stdio", () => {
         const status = JSON.parse(text) as ServerStatus;
         expect(status.ready).toBe(true);
         expect(text).not.toContain("super-secret-value");
+
+        const { tools } = await client.listTools();
+        expect(tools.length).toBe(server.expectedTools);
+
+        if (server.expectedResources > 0) {
+          const { resources } = await client.listResources();
+          expect(resources.length).toBe(server.expectedResources);
+
+          const { resourceTemplates } = await client.listResourceTemplates();
+          expect(resourceTemplates.length).toBe(server.expectedTemplates);
+
+          if (server.offlineResourceUri) {
+            const read = await client.readResource({
+              uri: server.offlineResourceUri,
+            });
+            expect(read.contents.length).toBe(1);
+          }
+        }
+
+        if (server.expectedPrompts > 0) {
+          const { prompts } = await client.listPrompts();
+          expect(prompts.length).toBe(server.expectedPrompts);
+
+          if (server.samplePrompt) {
+            const promptRes = await client.getPrompt(server.samplePrompt);
+            expect(promptRes.messages.length).toBeGreaterThan(0);
+          }
+        }
       } finally {
         await client.close();
       }
