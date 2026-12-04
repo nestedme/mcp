@@ -104,133 +104,143 @@ Provide a typed, reusable `HttpClient` built on native `fetch`:
 ### 3.2 X Tools (89 Tools across 10 Domain Modules)
 
 #### `src/tools/posts.ts` (11 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_post` | `GET /tweets/:id` | read-only |
-| `get_posts` | `GET /tweets?ids=...` | read-only |
-| `create_post` | `POST /tweets` (text, reply, quote, poll, media_ids, geo, reply_settings, community_id, for_super_followers_only) | write |
-| `edit_post` | `POST /tweets` with `edit_options.previous_post_id` | write |
-| `delete_post` | `DELETE /tweets/:id` | destructive |
-| `hide_reply` | `PUT /tweets/:id/hidden` | idempotent write |
-| `get_quote_posts` | `GET /tweets/:id/quote_tweets` | read-only |
-| `get_post_counts_recent` | `GET /tweets/counts/recent` | read-only |
-| `get_post_counts_all` | `GET /tweets/counts/all` | read-only |
-| `search_recent_posts` | `GET /tweets/search/recent` | read-only |
-| `search_all_posts` | `GET /tweets/search/all` | read-only |
+
+| Tool                     | Method & Path                                                                                                     | Annotation       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `get_post`               | `GET /tweets/:id`                                                                                                 | read-only        |
+| `get_posts`              | `GET /tweets?ids=...`                                                                                             | read-only        |
+| `create_post`            | `POST /tweets` (text, reply, quote, poll, media_ids, geo, reply_settings, community_id, for_super_followers_only) | write            |
+| `edit_post`              | `POST /tweets` with `edit_options.previous_post_id`                                                               | write            |
+| `delete_post`            | `DELETE /tweets/:id`                                                                                              | destructive      |
+| `hide_reply`             | `PUT /tweets/:id/hidden`                                                                                          | idempotent write |
+| `get_quote_posts`        | `GET /tweets/:id/quote_tweets`                                                                                    | read-only        |
+| `get_post_counts_recent` | `GET /tweets/counts/recent`                                                                                       | read-only        |
+| `get_post_counts_all`    | `GET /tweets/counts/all`                                                                                          | read-only        |
+| `search_recent_posts`    | `GET /tweets/search/recent`                                                                                       | read-only        |
+| `search_all_posts`       | `GET /tweets/search/all`                                                                                          | read-only        |
 
 #### `src/tools/timelines.ts` (4 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_home_timeline` | `GET /users/:id/timelines/reverse_chronological` | read-only |
-| `get_user_posts` | `GET /users/:id/tweets` | read-only |
-| `get_user_mentions` | `GET /users/:id/mentions` | read-only |
-| `get_conversation_thread` | `GET /tweets/:id` + `GET /tweets/search/recent?query=conversation_id:...` | read-only |
+
+| Tool                      | Method & Path                                                             | Annotation |
+| ------------------------- | ------------------------------------------------------------------------- | ---------- |
+| `get_home_timeline`       | `GET /users/:id/timelines/reverse_chronological`                          | read-only  |
+| `get_user_posts`          | `GET /users/:id/tweets`                                                   | read-only  |
+| `get_user_mentions`       | `GET /users/:id/mentions`                                                 | read-only  |
+| `get_conversation_thread` | `GET /tweets/:id` + `GET /tweets/search/recent?query=conversation_id:...` | read-only  |
 
 #### `src/tools/users.ts` (6 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_me` | `GET /users/me` | read-only |
-| `get_user_by_id` | `GET /users/:id` | read-only |
-| `get_users_by_ids` | `GET /users?ids=...` | read-only |
-| `get_user_by_username` | `GET /users/by/username/:username` | read-only |
-| `get_users_by_usernames` | `GET /users/by?usernames=...` | read-only |
-| `search_users` | `GET /users/search` | read-only |
+
+| Tool                     | Method & Path                      | Annotation |
+| ------------------------ | ---------------------------------- | ---------- |
+| `get_me`                 | `GET /users/me`                    | read-only  |
+| `get_user_by_id`         | `GET /users/:id`                   | read-only  |
+| `get_users_by_ids`       | `GET /users?ids=...`               | read-only  |
+| `get_user_by_username`   | `GET /users/by/username/:username` | read-only  |
+| `get_users_by_usernames` | `GET /users/by?usernames=...`      | read-only  |
+| `search_users`           | `GET /users/search`                | read-only  |
 
 #### `src/tools/relationships.ts` (10 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_followers` | `GET /users/:id/followers` | read-only |
-| `get_following` | `GET /users/:id/following` | read-only |
-| `follow_user` | `POST /users/:id/following` | idempotent write |
-| `unfollow_user` | `DELETE /users/:source_user_id/following/:target_user_id` | destructive |
-| `get_blocked_users` | `GET /users/:id/blocking` | read-only |
-| `block_user` | `POST /users/:id/blocking` | idempotent write |
-| `unblock_user` | `DELETE /users/:source_user_id/blocking/:target_user_id` | destructive |
-| `get_muted_users` | `GET /users/:id/muting` | read-only |
-| `mute_user` | `POST /users/:id/muting` | idempotent write |
-| `unmute_user` | `DELETE /users/:source_user_id/muting/:target_user_id` | destructive |
+
+| Tool                | Method & Path                                             | Annotation       |
+| ------------------- | --------------------------------------------------------- | ---------------- |
+| `get_followers`     | `GET /users/:id/followers`                                | read-only        |
+| `get_following`     | `GET /users/:id/following`                                | read-only        |
+| `follow_user`       | `POST /users/:id/following`                               | idempotent write |
+| `unfollow_user`     | `DELETE /users/:source_user_id/following/:target_user_id` | destructive      |
+| `get_blocked_users` | `GET /users/:id/blocking`                                 | read-only        |
+| `block_user`        | `POST /users/:id/blocking`                                | idempotent write |
+| `unblock_user`      | `DELETE /users/:source_user_id/blocking/:target_user_id`  | destructive      |
+| `get_muted_users`   | `GET /users/:id/muting`                                   | read-only        |
+| `mute_user`         | `POST /users/:id/muting`                                  | idempotent write |
+| `unmute_user`       | `DELETE /users/:source_user_id/muting/:target_user_id`    | destructive      |
 
 #### `src/tools/engagement.ts` (13 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `like_post` | `POST /users/:id/likes` | idempotent write |
-| `unlike_post` | `DELETE /users/:id/likes/:tweet_id` | destructive |
-| `get_liking_users` | `GET /tweets/:id/liking_users` | read-only |
-| `get_liked_posts` | `GET /users/:id/liked_tweets` | read-only |
-| `repost` | `POST /users/:id/retweets` | idempotent write |
-| `unrepost` | `DELETE /users/:id/retweets/:source_tweet_id` | destructive |
-| `get_reposted_by` | `GET /tweets/:id/retweeted_by` | read-only |
-| `get_reposts_of_me` | `GET /users/me/reposts_of_me` | read-only |
-| `get_bookmarks` | `GET /users/:id/bookmarks` | read-only |
-| `bookmark_post` | `POST /users/:id/bookmarks` | idempotent write |
-| `remove_bookmark` | `DELETE /users/:id/bookmarks/:tweet_id` | destructive |
-| `get_bookmark_folders` | `GET /users/:id/bookmarks/folders` | read-only |
-| `get_bookmarks_in_folder` | `GET /users/:id/bookmarks/folders/:folder_id` | read-only |
+
+| Tool                      | Method & Path                                 | Annotation       |
+| ------------------------- | --------------------------------------------- | ---------------- |
+| `like_post`               | `POST /users/:id/likes`                       | idempotent write |
+| `unlike_post`             | `DELETE /users/:id/likes/:tweet_id`           | destructive      |
+| `get_liking_users`        | `GET /tweets/:id/liking_users`                | read-only        |
+| `get_liked_posts`         | `GET /users/:id/liked_tweets`                 | read-only        |
+| `repost`                  | `POST /users/:id/retweets`                    | idempotent write |
+| `unrepost`                | `DELETE /users/:id/retweets/:source_tweet_id` | destructive      |
+| `get_reposted_by`         | `GET /tweets/:id/retweeted_by`                | read-only        |
+| `get_reposts_of_me`       | `GET /users/me/reposts_of_me`                 | read-only        |
+| `get_bookmarks`           | `GET /users/:id/bookmarks`                    | read-only        |
+| `bookmark_post`           | `POST /users/:id/bookmarks`                   | idempotent write |
+| `remove_bookmark`         | `DELETE /users/:id/bookmarks/:tweet_id`       | destructive      |
+| `get_bookmark_folders`    | `GET /users/:id/bookmarks/folders`            | read-only        |
+| `get_bookmarks_in_folder` | `GET /users/:id/bookmarks/folders/:folder_id` | read-only        |
 
 #### `src/tools/lists.ts` (17 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_list` | `GET /lists/:id` | read-only |
-| `create_list` | `POST /lists` | write |
-| `update_list` | `PUT /lists/:id` | idempotent write |
-| `delete_list` | `DELETE /lists/:id` | destructive |
-| `get_owned_lists` | `GET /users/:id/owned_lists` | read-only |
-| `get_list_posts` | `GET /lists/:id/tweets` | read-only |
-| `get_list_members` | `GET /lists/:id/members` | read-only |
-| `add_list_member` | `POST /lists/:id/members` | idempotent write |
-| `remove_list_member` | `DELETE /lists/:id/members/:user_id` | destructive |
-| `get_list_memberships` | `GET /users/:id/list_memberships` | read-only |
-| `get_list_followers` | `GET /lists/:id/followers` | read-only |
-| `follow_list` | `POST /users/:id/followed_lists` | idempotent write |
-| `unfollow_list` | `DELETE /users/:id/followed_lists/:list_id` | destructive |
-| `get_followed_lists` | `GET /users/:id/followed_lists` | read-only |
-| `get_pinned_lists` | `GET /users/:id/pinned_lists` | read-only |
-| `pin_list` | `POST /users/:id/pinned_lists` | idempotent write |
-| `unpin_list` | `DELETE /users/:id/pinned_lists/:list_id` | destructive |
+
+| Tool                   | Method & Path                               | Annotation       |
+| ---------------------- | ------------------------------------------- | ---------------- |
+| `get_list`             | `GET /lists/:id`                            | read-only        |
+| `create_list`          | `POST /lists`                               | write            |
+| `update_list`          | `PUT /lists/:id`                            | idempotent write |
+| `delete_list`          | `DELETE /lists/:id`                         | destructive      |
+| `get_owned_lists`      | `GET /users/:id/owned_lists`                | read-only        |
+| `get_list_posts`       | `GET /lists/:id/tweets`                     | read-only        |
+| `get_list_members`     | `GET /lists/:id/members`                    | read-only        |
+| `add_list_member`      | `POST /lists/:id/members`                   | idempotent write |
+| `remove_list_member`   | `DELETE /lists/:id/members/:user_id`        | destructive      |
+| `get_list_memberships` | `GET /users/:id/list_memberships`           | read-only        |
+| `get_list_followers`   | `GET /lists/:id/followers`                  | read-only        |
+| `follow_list`          | `POST /users/:id/followed_lists`            | idempotent write |
+| `unfollow_list`        | `DELETE /users/:id/followed_lists/:list_id` | destructive      |
+| `get_followed_lists`   | `GET /users/:id/followed_lists`             | read-only        |
+| `get_pinned_lists`     | `GET /users/:id/pinned_lists`               | read-only        |
+| `pin_list`             | `POST /users/:id/pinned_lists`              | idempotent write |
+| `unpin_list`           | `DELETE /users/:id/pinned_lists/:list_id`   | destructive      |
 
 #### `src/tools/direct-messages.ts` (6 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_dm_events` | `GET /dm_events` | read-only |
-| `get_dm_conversation_events` | `GET /dm_conversations/:dm_conversation_id/dm_events` | read-only |
-| `get_dm_events_with_participant` | `GET /dm_conversations/with/:participant_id/dm_events` | read-only |
-| `send_dm_to_participant` | `POST /dm_conversations/with/:participant_id/messages` | write |
-| `send_dm_to_conversation` | `POST /dm_conversations/:dm_conversation_id/messages` | write |
-| `create_group_dm` | `POST /dm_conversations` | write |
+
+| Tool                             | Method & Path                                          | Annotation |
+| -------------------------------- | ------------------------------------------------------ | ---------- |
+| `get_dm_events`                  | `GET /dm_events`                                       | read-only  |
+| `get_dm_conversation_events`     | `GET /dm_conversations/:dm_conversation_id/dm_events`  | read-only  |
+| `get_dm_events_with_participant` | `GET /dm_conversations/with/:participant_id/dm_events` | read-only  |
+| `send_dm_to_participant`         | `POST /dm_conversations/with/:participant_id/messages` | write      |
+| `send_dm_to_conversation`        | `POST /dm_conversations/:dm_conversation_id/messages`  | write      |
+| `create_group_dm`                | `POST /dm_conversations`                               | write      |
 
 #### `src/tools/media.ts` (6 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `upload_media_init` | `POST /media/upload/initialize` | write |
-| `upload_media_append` | `POST /media/upload/:id/append` | write |
-| `upload_media_finalize` | `POST /media/upload/:id/finalize` | write |
-| `get_media_upload_status` | `GET /media/upload?command=STATUS&media_id=...` | read-only |
-| `create_media_metadata` | `POST /media/metadata` | idempotent write |
-| `upload_media` | High-level base64/file helper (init -> append chunks -> finalize -> optional alt text) | write |
+
+| Tool                      | Method & Path                                                                          | Annotation       |
+| ------------------------- | -------------------------------------------------------------------------------------- | ---------------- |
+| `upload_media_init`       | `POST /media/upload/initialize`                                                        | write            |
+| `upload_media_append`     | `POST /media/upload/:id/append`                                                        | write            |
+| `upload_media_finalize`   | `POST /media/upload/:id/finalize`                                                      | write            |
+| `get_media_upload_status` | `GET /media/upload?command=STATUS&media_id=...`                                        | read-only        |
+| `create_media_metadata`   | `POST /media/metadata`                                                                 | idempotent write |
+| `upload_media`            | High-level base64/file helper (init -> append chunks -> finalize -> optional alt text) | write            |
 
 #### `src/tools/spaces.ts` (6 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_space` | `GET /spaces/:id` | read-only |
-| `get_spaces` | `GET /spaces?ids=...` | read-only |
-| `get_spaces_by_creator_ids` | `GET /spaces/by/creator_ids` | read-only |
-| `search_spaces` | `GET /spaces/search` | read-only |
-| `get_space_buyers` | `GET /spaces/:id/buyers` | read-only |
-| `get_space_posts` | `GET /spaces/:id/tweets` | read-only |
+
+| Tool                        | Method & Path                | Annotation |
+| --------------------------- | ---------------------------- | ---------- |
+| `get_space`                 | `GET /spaces/:id`            | read-only  |
+| `get_spaces`                | `GET /spaces?ids=...`        | read-only  |
+| `get_spaces_by_creator_ids` | `GET /spaces/by/creator_ids` | read-only  |
+| `search_spaces`             | `GET /spaces/search`         | read-only  |
+| `get_space_buyers`          | `GET /spaces/:id/buyers`     | read-only  |
+| `get_space_posts`           | `GET /spaces/:id/tweets`     | read-only  |
 
 #### `src/tools/trends-and-meta.ts` (10 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_trends_by_woeid` | `GET /trends/by/woeid/:woeid` | read-only |
-| `get_personalized_trends` | `GET /users/personalized_trends` | read-only |
-| `get_api_usage` | `GET /usage/tweets` | read-only |
-| `get_community` | `GET /communities/:id` | read-only |
-| `search_communities` | `GET /communities/search` | read-only |
-| `get_compliance_jobs` | `GET /compliance/jobs` | read-only |
-| `get_compliance_job` | `GET /compliance/jobs/:id` | read-only |
-| `create_compliance_job` | `POST /compliance/jobs` | write |
-| `get_stream_rules` | `GET /tweets/search/stream/rules` | read-only |
-| `update_stream_rules` | `POST /tweets/search/stream/rules` | write |
+
+| Tool                      | Method & Path                      | Annotation |
+| ------------------------- | ---------------------------------- | ---------- |
+| `get_trends_by_woeid`     | `GET /trends/by/woeid/:woeid`      | read-only  |
+| `get_personalized_trends` | `GET /users/personalized_trends`   | read-only  |
+| `get_api_usage`           | `GET /usage/tweets`                | read-only  |
+| `get_community`           | `GET /communities/:id`             | read-only  |
+| `search_communities`      | `GET /communities/search`          | read-only  |
+| `get_compliance_jobs`     | `GET /compliance/jobs`             | read-only  |
+| `get_compliance_job`      | `GET /compliance/jobs/:id`         | read-only  |
+| `create_compliance_job`   | `POST /compliance/jobs`            | write      |
+| `get_stream_rules`        | `GET /tweets/search/stream/rules`  | read-only  |
+| `update_stream_rules`     | `POST /tweets/search/stream/rules` | write      |
 
 ### 3.3 X Resources & Resource Templates (`servers/x/src/resources.ts`)
 
@@ -253,6 +263,7 @@ Provide a typed, reusable `HttpClient` built on native `fetch`:
 ### 3.4 X Prompts (`servers/x/src/prompts.ts`)
 
 8 workflow prompts with typed Zod string arguments:
+
 1. `draft_post` (`topic`, optional `tone`, `audience`, `max_length`, `cta`)
 2. `draft_thread` (`topic`, optional `post_count`, `tone`, `key_points`)
 3. `reply_to_post` (`post_id`, optional `stance`, `tone`)
@@ -283,102 +294,110 @@ Provide a typed, reusable `HttpClient` built on native `fetch`:
 ### 4.2 LinkedIn Tools (66 Tools across 8 Domain Modules)
 
 #### `src/tools/profile.ts` (4 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_me` | `GET /v2/userinfo` | read-only |
-| `get_member_profile` | `GET /rest/me` | read-only |
-| `get_connection_count` | `GET /rest/connections/:personUrn` | read-only |
-| `get_member_post_analytics` | `GET /rest/memberCreatorPostAnalytics` | read-only |
+
+| Tool                        | Method & Path                          | Annotation |
+| --------------------------- | -------------------------------------- | ---------- |
+| `get_me`                    | `GET /v2/userinfo`                     | read-only  |
+| `get_member_profile`        | `GET /rest/me`                         | read-only  |
+| `get_connection_count`      | `GET /rest/connections/:personUrn`     | read-only  |
+| `get_member_post_analytics` | `GET /rest/memberCreatorPostAnalytics` | read-only  |
 
 #### `src/tools/posts.ts` (8 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `create_post` | `POST /rest/posts` (commentary, author, visibility, distribution, content: media/article/multiImage/poll/event, lifecycleState, reshareContext) | write |
-| `get_post` | `GET /rest/posts/:postUrn` | read-only |
-| `get_posts_by_author` | `GET /rest/posts?author=:authorUrn&q=author` | read-only |
-| `update_post` | `POST /rest/posts/:postUrn` (`X-RestLi-Method: PARTIAL_UPDATE`) | idempotent write |
-| `delete_post` | `DELETE /rest/posts/:postUrn` | destructive |
-| `create_poll_post` | `POST /rest/posts` (structured poll builder: question, 2–4 options, duration) | write |
-| `create_article_post` | `POST /rest/posts` (structured link/article card builder) | write |
-| `reshare_post` | `POST /rest/posts` (structured reshare with optional commentary) | write |
+
+| Tool                  | Method & Path                                                                                                                                   | Annotation       |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `create_post`         | `POST /rest/posts` (commentary, author, visibility, distribution, content: media/article/multiImage/poll/event, lifecycleState, reshareContext) | write            |
+| `get_post`            | `GET /rest/posts/:postUrn`                                                                                                                      | read-only        |
+| `get_posts_by_author` | `GET /rest/posts?author=:authorUrn&q=author`                                                                                                    | read-only        |
+| `update_post`         | `POST /rest/posts/:postUrn` (`X-RestLi-Method: PARTIAL_UPDATE`)                                                                                 | idempotent write |
+| `delete_post`         | `DELETE /rest/posts/:postUrn`                                                                                                                   | destructive      |
+| `create_poll_post`    | `POST /rest/posts` (structured poll builder: question, 2–4 options, duration)                                                                   | write            |
+| `create_article_post` | `POST /rest/posts` (structured link/article card builder)                                                                                       | write            |
+| `reshare_post`        | `POST /rest/posts` (structured reshare with optional commentary)                                                                                | write            |
 
 #### `src/tools/media.ts` (12 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `initialize_image_upload` | `POST /rest/images?action=initializeUpload` | write |
-| `upload_binary_to_url` | `PUT <uploadUrl>` (base64 or file path) | write |
-| `upload_image` | One-step init + binary upload -> returns image URN | write |
-| `get_image` | `GET /rest/images/:imageUrn` | read-only |
-| `get_images` | `GET /rest/images?ids=List(...)` | read-only |
-| `initialize_video_upload` | `POST /rest/videos?action=initializeUpload` | write |
-| `finalize_video_upload` | `POST /rest/videos?action=finalizeUpload` | write |
-| `upload_video` | One-step init + part uploads + finalize -> returns video URN | write |
-| `get_video` | `GET /rest/videos/:videoUrn` | read-only |
-| `initialize_document_upload` | `POST /rest/documents?action=initializeUpload` | write |
-| `upload_document` | One-step init + PDF/PPT/DOC upload -> returns document URN | write |
-| `get_document` | `GET /rest/documents/:documentUrn` | read-only |
+
+| Tool                         | Method & Path                                                | Annotation |
+| ---------------------------- | ------------------------------------------------------------ | ---------- |
+| `initialize_image_upload`    | `POST /rest/images?action=initializeUpload`                  | write      |
+| `upload_binary_to_url`       | `PUT <uploadUrl>` (base64 or file path)                      | write      |
+| `upload_image`               | One-step init + binary upload -> returns image URN           | write      |
+| `get_image`                  | `GET /rest/images/:imageUrn`                                 | read-only  |
+| `get_images`                 | `GET /rest/images?ids=List(...)`                             | read-only  |
+| `initialize_video_upload`    | `POST /rest/videos?action=initializeUpload`                  | write      |
+| `finalize_video_upload`      | `POST /rest/videos?action=finalizeUpload`                    | write      |
+| `upload_video`               | One-step init + part uploads + finalize -> returns video URN | write      |
+| `get_video`                  | `GET /rest/videos/:videoUrn`                                 | read-only  |
+| `initialize_document_upload` | `POST /rest/documents?action=initializeUpload`               | write      |
+| `upload_document`            | One-step init + PDF/PPT/DOC upload -> returns document URN   | write      |
+| `get_document`               | `GET /rest/documents/:documentUrn`                           | read-only  |
 
 #### `src/tools/social-actions.ts` (12 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_social_metadata` | `GET /rest/socialMetadata/:entityUrn` | read-only |
-| `get_comments` | `GET /rest/socialActions/:entityUrn/comments` | read-only |
-| `get_comment` | `GET /rest/socialActions/:entityUrn/comments/:commentId` | read-only |
-| `create_comment` | `POST /rest/socialActions/:entityUrn/comments` | write |
-| `update_comment` | `POST /rest/socialActions/:entityUrn/comments/:commentId` (`PARTIAL_UPDATE`) | idempotent write |
-| `delete_comment` | `DELETE /rest/socialActions/:entityUrn/comments/:commentId` | destructive |
-| `get_reactions` | `GET /rest/reactions/(entity::entityUrn)?q=entity` | read-only |
-| `create_reaction` | `POST /rest/reactions?actor=:actorUrn` | idempotent write |
-| `delete_reaction` | `DELETE /rest/reactions/(actor::actorUrn,entity::entityUrn)` | destructive |
-| `get_likes` | `GET /rest/socialActions/:entityUrn/likes` | read-only |
-| `create_like` | `POST /rest/socialActions/:entityUrn/likes` | idempotent write |
-| `delete_like` | `DELETE /rest/socialActions/:entityUrn/likes/:actorUrn` | destructive |
+
+| Tool                  | Method & Path                                                                | Annotation       |
+| --------------------- | ---------------------------------------------------------------------------- | ---------------- |
+| `get_social_metadata` | `GET /rest/socialMetadata/:entityUrn`                                        | read-only        |
+| `get_comments`        | `GET /rest/socialActions/:entityUrn/comments`                                | read-only        |
+| `get_comment`         | `GET /rest/socialActions/:entityUrn/comments/:commentId`                     | read-only        |
+| `create_comment`      | `POST /rest/socialActions/:entityUrn/comments`                               | write            |
+| `update_comment`      | `POST /rest/socialActions/:entityUrn/comments/:commentId` (`PARTIAL_UPDATE`) | idempotent write |
+| `delete_comment`      | `DELETE /rest/socialActions/:entityUrn/comments/:commentId`                  | destructive      |
+| `get_reactions`       | `GET /rest/reactions/(entity::entityUrn)?q=entity`                           | read-only        |
+| `create_reaction`     | `POST /rest/reactions?actor=:actorUrn`                                       | idempotent write |
+| `delete_reaction`     | `DELETE /rest/reactions/(actor::actorUrn,entity::entityUrn)`                 | destructive      |
+| `get_likes`           | `GET /rest/socialActions/:entityUrn/likes`                                   | read-only        |
+| `create_like`         | `POST /rest/socialActions/:entityUrn/likes`                                  | idempotent write |
+| `delete_like`         | `DELETE /rest/socialActions/:entityUrn/likes/:actorUrn`                      | destructive      |
 
 #### `src/tools/organizations.ts` (9 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_organization` | `GET /rest/organizations/:id` | read-only |
-| `lookup_organization_by_vanity_name` | `GET /rest/organizations?q=vanityName&vanityName=...` | read-only |
-| `lookup_organization_by_email_domain` | `GET /rest/organizations?q=emailDomain&emailDomain=...` | read-only |
-| `get_my_organization_acls` | `GET /rest/organizationAcls?q=roleAssignee` | read-only |
-| `get_organization_acls` | `GET /rest/organizationAcls?q=organization&organization=...` | read-only |
-| `get_organization_follower_count` | `GET /rest/networkSizes/:orgUrn?edgeType=COMPANY_FOLLOWED_BY_MEMBER` | read-only |
-| `get_organization_follower_statistics` | `GET /rest/organizationalEntityFollowerStatistics?q=organizationalEntity&organizationalEntity=...` | read-only |
-| `get_organization_share_statistics` | `GET /rest/organizationalEntityShareStatistics?q=organizationalEntity&organizationalEntity=...` | read-only |
-| `get_organization_page_statistics` | `GET /rest/organizationPageStatistics?q=organization&organization=...` | read-only |
+
+| Tool                                   | Method & Path                                                                                      | Annotation |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
+| `get_organization`                     | `GET /rest/organizations/:id`                                                                      | read-only  |
+| `lookup_organization_by_vanity_name`   | `GET /rest/organizations?q=vanityName&vanityName=...`                                              | read-only  |
+| `lookup_organization_by_email_domain`  | `GET /rest/organizations?q=emailDomain&emailDomain=...`                                            | read-only  |
+| `get_my_organization_acls`             | `GET /rest/organizationAcls?q=roleAssignee`                                                        | read-only  |
+| `get_organization_acls`                | `GET /rest/organizationAcls?q=organization&organization=...`                                       | read-only  |
+| `get_organization_follower_count`      | `GET /rest/networkSizes/:orgUrn?edgeType=COMPANY_FOLLOWED_BY_MEMBER`                               | read-only  |
+| `get_organization_follower_statistics` | `GET /rest/organizationalEntityFollowerStatistics?q=organizationalEntity&organizationalEntity=...` | read-only  |
+| `get_organization_share_statistics`    | `GET /rest/organizationalEntityShareStatistics?q=organizationalEntity&organizationalEntity=...`    | read-only  |
+| `get_organization_page_statistics`     | `GET /rest/organizationPageStatistics?q=organization&organization=...`                             | read-only  |
 
 #### `src/tools/events.ts` (5 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `create_event` | `POST /rest/events` | write |
-| `get_event` | `GET /rest/events/:id` | read-only |
-| `get_events_by_organizer` | `GET /rest/events?q=eventsByOrganizer&organizer=...` | read-only |
-| `update_event` | `POST /rest/events/:id` (`PARTIAL_UPDATE`) | idempotent write |
-| `get_event_leads` | `GET /rest/leadFormResponses?q=owner&owner=...&leadType=EVENT` | read-only |
+
+| Tool                      | Method & Path                                                  | Annotation       |
+| ------------------------- | -------------------------------------------------------------- | ---------------- |
+| `create_event`            | `POST /rest/events`                                            | write            |
+| `get_event`               | `GET /rest/events/:id`                                         | read-only        |
+| `get_events_by_organizer` | `GET /rest/events?q=eventsByOrganizer&organizer=...`           | read-only        |
+| `update_event`            | `POST /rest/events/:id` (`PARTIAL_UPDATE`)                     | idempotent write |
+| `get_event_leads`         | `GET /rest/leadFormResponses?q=owner&owner=...&leadType=EVENT` | read-only        |
 
 #### `src/tools/marketing-and-ads.ts` (11 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_ad_accounts` | `GET /rest/adAccounts?q=search` | read-only |
-| `get_ad_account` | `GET /rest/adAccounts/:id` | read-only |
-| `get_campaign_groups` | `GET /rest/adAccounts/:adAccountId/adCampaignGroups?q=search` | read-only |
-| `create_campaign_group` | `POST /rest/adAccounts/:adAccountId/adCampaignGroups` | write |
-| `get_campaigns` | `GET /rest/adAccounts/:adAccountId/adCampaigns?q=search` | read-only |
-| `get_campaign` | `GET /rest/adAccounts/:adAccountId/adCampaigns/:id` | read-only |
-| `create_campaign` | `POST /rest/adAccounts/:adAccountId/adCampaigns` | write |
-| `update_campaign` | `POST /rest/adAccounts/:adAccountId/adCampaigns/:id` (`PARTIAL_UPDATE`) | idempotent write |
-| `get_creatives` | `GET /rest/adAccounts/:adAccountId/creatives?q=criteria` | read-only |
-| `get_ad_analytics` | `GET /rest/adAnalytics?q=analytics` | read-only |
-| `get_lead_forms` | `GET /rest/leadForms?q=owner` | read-only |
+
+| Tool                    | Method & Path                                                           | Annotation       |
+| ----------------------- | ----------------------------------------------------------------------- | ---------------- |
+| `get_ad_accounts`       | `GET /rest/adAccounts?q=search`                                         | read-only        |
+| `get_ad_account`        | `GET /rest/adAccounts/:id`                                              | read-only        |
+| `get_campaign_groups`   | `GET /rest/adAccounts/:adAccountId/adCampaignGroups?q=search`           | read-only        |
+| `create_campaign_group` | `POST /rest/adAccounts/:adAccountId/adCampaignGroups`                   | write            |
+| `get_campaigns`         | `GET /rest/adAccounts/:adAccountId/adCampaigns?q=search`                | read-only        |
+| `get_campaign`          | `GET /rest/adAccounts/:adAccountId/adCampaigns/:id`                     | read-only        |
+| `create_campaign`       | `POST /rest/adAccounts/:adAccountId/adCampaigns`                        | write            |
+| `update_campaign`       | `POST /rest/adAccounts/:adAccountId/adCampaigns/:id` (`PARTIAL_UPDATE`) | idempotent write |
+| `get_creatives`         | `GET /rest/adAccounts/:adAccountId/creatives?q=criteria`                | read-only        |
+| `get_ad_analytics`      | `GET /rest/adAnalytics?q=analytics`                                     | read-only        |
+| `get_lead_forms`        | `GET /rest/leadForms?q=owner`                                           | read-only        |
 
 #### `src/tools/reference-and-compliance.ts` (5 tools)
-| Tool | Method & Path | Annotation |
-| --- | --- | --- |
-| `get_geo_location` | `GET /rest/geo/:id` | read-only |
-| `get_industries` | `GET /rest/industryTaxonomyVersions/latest/industries` | read-only |
-| `get_functions` | `GET /rest/functions` | read-only |
-| `get_seniorities` | `GET /rest/seniorities` | read-only |
-| `get_member_changelog` | `GET /rest/memberChangeLogs` | read-only |
+
+| Tool                   | Method & Path                                          | Annotation |
+| ---------------------- | ------------------------------------------------------ | ---------- |
+| `get_geo_location`     | `GET /rest/geo/:id`                                    | read-only  |
+| `get_industries`       | `GET /rest/industryTaxonomyVersions/latest/industries` | read-only  |
+| `get_functions`        | `GET /rest/functions`                                  | read-only  |
+| `get_seniorities`      | `GET /rest/seniorities`                                | read-only  |
+| `get_member_changelog` | `GET /rest/memberChangeLogs`                           | read-only  |
 
 ### 4.3 LinkedIn Resources & Resource Templates (`servers/linkedin/src/resources.ts`)
 
@@ -399,6 +418,7 @@ Provide a typed, reusable `HttpClient` built on native `fetch`:
 ### 4.4 LinkedIn Prompts (`servers/linkedin/src/prompts.ts`)
 
 8 workflow prompts with typed Zod string arguments:
+
 1. `draft_linkedin_post` (`topic`, optional `voice`, `audience`, `goal`, `include_hashtags`)
 2. `draft_carousel_outline` (`topic`, optional `slide_count`, `audience`)
 3. `draft_poll` (`topic`, optional `audience`)
