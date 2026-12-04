@@ -1,7 +1,7 @@
 {
   "name": "@nestedme/mcp-linkedin",
   "version": "0.1.0",
-  "description": "MCP server for LinkedIn. This version exposes server_status only.",
+  "description": "MCP server for LinkedIn REST APIs with tools, resources, and prompts.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {

@@ -2,7 +2,7 @@
   "name": "linkedin",
   "serverName": "linkedin",
   "version": "0.1.0",
-  "description": "MCP server for LinkedIn. Manages posts and profile reads.",
+  "description": "MCP server for LinkedIn REST APIs. Implements tools, resources, and prompts across profiles, posts, media, comments, reactions, organizations, events, and ads.",
   "transport": "stdio",
   "runtime": {
     "command": "bunx",
@@ -15,7 +15,7 @@
     "required": {
       "env": ["LINKEDIN_ACCESS_TOKEN"]
     },
-    "help": "LINKEDIN_ACCESS_TOKEN is a member access token from the LinkedIn developer portal."
+    "help": "Set LINKEDIN_ACCESS_TOKEN to an OAuth 2.0 access token from the LinkedIn developer portal. Optional env vars: LINKEDIN_API_VERSION (YYYYMM), LINKEDIN_API_BASE_URL."
   },
   "env": {},
   "headers": {}
