@@ -13,7 +13,7 @@ Each server speaks MCP over stdio. Logs go to stderr. stdout is reserved for pro
 | Directory          | Package                  | Command        | Required Credential     | Status                                                               |
 | ------------------ | ------------------------ | -------------- | ----------------------- | -------------------------------------------------------------------- |
 | `servers/x`        | `@nestedme/mcp-x`        | `mcp-x`        | `X_ACCESS_TOKEN`        | 89 X API v2 tools, 7 resources, 6 resource templates, 8 prompts      |
-| `servers/linkedin` | `@nestedme/mcp-linkedin` | `mcp-linkedin` | `LINKEDIN_ACCESS_TOKEN` | 66 LinkedIn REST tools, 5 resources, 6 resource templates, 8 prompts |
+| `servers/linkedin` | `@nestedme/mcp-linkedin` | `mcp-linkedin` | `LINKEDIN_ACCESS_TOKEN` | 68 LinkedIn REST tools, 5 resources, 6 resource templates, 8 prompts |
 | `servers/youtube`  | `@nestedme/mcp-youtube`  | `mcp-youtube`  | `YOUTUBE_ACCESS_TOKEN`  | Starter (`server_status` only)                                       |
 
 ## Layout

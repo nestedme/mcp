@@ -26,7 +26,8 @@ export function registerOrganizationTools(server: McpServer): void {
   server.registerTool(
     "get_organization",
     {
-      description: "Read a LinkedIn Organization (Company Page) by numeric ID.",
+      description:
+        "Read a LinkedIn Organization (Company Page or Showcase Page) by numeric ID.",
       inputSchema: z.object({
         organization_id: z.string().min(1),
       }),
@@ -36,6 +37,52 @@ export function registerOrganizationTools(server: McpServer): void {
       client.run(() =>
         client.get(
           `/rest/organizations/${encodeURIComponent(args.organization_id)}`,
+        ),
+      ),
+  );
+
+  server.registerTool(
+    "get_showcase_pages",
+    {
+      description:
+        "List LinkedIn Showcase Pages belonging to a parent Organization (Company Page).",
+      inputSchema: z.object({
+        parent_organization_urn: z
+          .string()
+          .min(1)
+          .describe("Parent organization ID or URN (urn:li:organization:...)."),
+        count: z.number().int().min(1).max(100).optional(),
+        start: z.number().int().min(0).optional(),
+      }),
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    (args) =>
+      client.run(() =>
+        client.get("/rest/organizations", {
+          query: {
+            q: "parentOrganization",
+            parent: normalizeOrgUrn(args.parent_organization_urn),
+            count: args.count,
+            start: args.start,
+          },
+        }),
+      ),
+  );
+
+  server.registerTool(
+    "get_organization_brand",
+    {
+      description:
+        "Read a LinkedIn Organization Brand (parent brand for Showcase Pages) by numeric ID.",
+      inputSchema: z.object({
+        organization_brand_id: z.string().min(1),
+      }),
+      annotations: READ_ONLY_ANNOTATIONS,
+    },
+    (args) =>
+      client.run(() =>
+        client.get(
+          `/rest/organizationBrands/${encodeURIComponent(args.organization_brand_id)}`,
         ),
       ),
   );

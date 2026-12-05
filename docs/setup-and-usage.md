@@ -108,7 +108,9 @@ Once `@nestedme/mcp-x` and `@nestedme/mcp-linkedin` are published to npm, copy `
 
 ## 2. Using the Servers in a Nested Pack
 
-Nested packs declare MCP servers as JSON documents under `mcp/<entry>.json` and list them in `PACK.yaml`. Never put literal tokens in pack files; use `${ENV_NAME}` placeholders so Nested prompts the user for credentials at install time.
+> **Recommended:** Attach the first-party [`standard-social`](https://github.com/nestedme/packs/tree/main/standard-social) pack from `nestedme/packs` to your Nested agent deployment. It installs both `mcp-x` and `mcp-linkedin`, wires credentials, and adds the `social-media` skill automatically.
+
+If you want to build your own custom pack instead, Nested packs declare MCP servers as JSON documents under `mcp/<entry>.json` and list them in `PACK.yaml`. Never put literal tokens in pack files; use `${ENV_NAME}` placeholders so Nested prompts the user for credentials at install time.
 
 ### Step 1: Copy the Nested MCP documents into your pack
 

@@ -22,7 +22,7 @@ const servers = [
   {
     entry: "servers/linkedin/src/index.ts",
     envName: "LINKEDIN_ACCESS_TOKEN",
-    expectedTools: 67,
+    expectedTools: 69,
     expectedResources: 5,
     expectedTemplates: 6,
     expectedPrompts: 8,

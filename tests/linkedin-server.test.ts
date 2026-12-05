@@ -61,8 +61,10 @@ const EXPECTED_LINKEDIN_TOOLS = [
   "get_likes",
   "create_like",
   "delete_like",
-  // organizations (9)
+  // organizations (11)
   "get_organization",
+  "get_showcase_pages",
+  "get_organization_brand",
   "lookup_organization_by_vanity_name",
   "lookup_organization_by_email_domain",
   "get_my_organization_acls",
@@ -254,7 +256,7 @@ async function withLinkedinEnv(fn: () => Promise<void>): Promise<void> {
 }
 
 describe("LinkedIn MCP server", () => {
-  it("registers all 67 tools, 5 static resources, 6 resource templates, and 8 prompts", async () => {
+  it("registers all 69 tools, 5 static resources, 6 resource templates, and 8 prompts", async () => {
     await withLinkedinEnv(async () => {
       const session = await connect(linkedinDefinition);
       try {
@@ -424,8 +426,39 @@ describe("LinkedIn MCP server", () => {
         await call("create_like", { entity_urn: "urn:li:share:999" });
         await call("delete_like", { entity_urn: "urn:li:share:999" });
 
-        // Organizations
+        // Organizations & Showcase Pages
         await call("get_organization", { organization_id: "42" });
+        await call("get_showcase_pages", {
+          parent_organization_urn: "urn:li:organization:42",
+        });
+        expect(requests.at(-1)?.rawUrl).toContain("q=parentOrganization");
+        await call("get_organization_brand", { organization_brand_id: "77" });
+        expect(requests.at(-1)?.path).toBe("/rest/organizationBrands/77");
+
+        // Showcase Page post with media + comment as Showcase Page
+        const showcaseImg = await call("upload_image", {
+          owner_urn: "urn:li:organization:99",
+          content_type: "image/png",
+          data_base64: Buffer.from("showcase-img").toString("base64"),
+        });
+        await call("create_post", {
+          author: "urn:li:organization:99",
+          commentary: "Showcase launch with image",
+          media_urn: showcaseImg.image,
+          media_alt_text: "Product banner",
+        });
+        expect((requests.at(-1)?.body as Record<string, unknown>)?.author).toBe(
+          "urn:li:organization:99",
+        );
+        await call("create_comment", {
+          entity_urn: "urn:li:share:999",
+          actor_urn: "urn:li:organization:99",
+          message: "Thanks from the Showcase Page!",
+        });
+        expect((requests.at(-1)?.body as Record<string, unknown>)?.actor).toBe(
+          "urn:li:organization:99",
+        );
+
         await call("lookup_organization_by_vanity_name", {
           vanity_name: "nested",
         });
