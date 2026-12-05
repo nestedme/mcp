@@ -24,8 +24,10 @@ Each server speaks MCP over stdio. Logs go to stderr. stdout is reserved for pro
 | `servers/<name>`                   | One package for one platform.                                                |
 | `servers/<name>/src/definition.ts` | Name, credentials, tools, resources, and prompts registration.               |
 | `servers/<name>/nested.mcp.json`   | Nested pack document for that server.                                        |
+| `docs/setup-and-usage.md`          | Setup guide for `mcp.json`, Nested packs, and getting X & LinkedIn tokens.   |
 | `docs/adding-a-server.md`          | Steps to add a platform or a tool.                                           |
-| `examples/cursor.mcp.json`         | Local host configuration.                                                    |
+| `examples/cursor.mcp.json`         | Local clone host configuration.                                              |
+| `examples/bunx.mcp.json`           | Published package (`bunx`) host configuration.                               |
 
 ## Requirements
 
@@ -47,6 +49,10 @@ Set the access token in the host configuration. Do not commit the token.
 ## Check the status tool
 
 `server_status` returns the server name, the missing credential names, optional configuration flags, and any planned tools. It does not return secret values. It does not call the platform API.
+
+## Setup, `mcp.json`, Nested packs, and tokens
+
+Read [docs/setup-and-usage.md](docs/setup-and-usage.md) for complete copy-paste `mcp.json` configs, Nested `PACK.yaml` setup, and step-by-step guides to obtain `X_ACCESS_TOKEN` and `LINKEDIN_ACCESS_TOKEN`.
 
 ## Use a server from a clone
 

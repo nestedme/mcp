@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "x": {
+      "command": "bunx",
+      "args": ["@nestedme/mcp-x@0.1.0"],
+      "env": {
+        "X_ACCESS_TOKEN": ""
+      }
+    },
+    "linkedin": {
+      "command": "bunx",
+      "args": ["@nestedme/mcp-linkedin@0.1.0"],
+      "env": {
+        "LINKEDIN_ACCESS_TOKEN": "",
+        "LINKEDIN_API_VERSION": "202602"
+      }
+    }
+  }
+}

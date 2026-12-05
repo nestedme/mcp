@@ -10,6 +10,8 @@ It exposes 66 LinkedIn API tools (plus `server_status`), 5 static resources, 6 r
 - **Optional:** `LINKEDIN_API_VERSION` — `Linkedin-Version` header in `YYYYMM` format (defaults to `202602`).
 - **Optional:** `LINKEDIN_API_BASE_URL` — Overrides `https://api.linkedin.com` for testing or proxies.
 
+For step-by-step instructions on creating a LinkedIn Developer App, enabling Products, getting `LINKEDIN_ACCESS_TOKEN`, configuring `mcp.json`, and installing in a Nested pack, read [docs/setup-and-usage.md](../../docs/setup-and-usage.md).
+
 ## Run
 
 From the repository root:

@@ -10,6 +10,8 @@ It exposes 89 X API v2 tools (plus `server_status`), 7 static resources, 6 resou
 - **Optional:** `X_BEARER_TOKEN` — App-only Bearer token for public read endpoints (`use_app_token: true`).
 - **Optional:** `X_API_BASE_URL` — Overrides `https://api.x.com/2` for testing or proxies.
 
+For step-by-step instructions on creating an X Developer App, getting `X_ACCESS_TOKEN`, configuring `mcp.json`, and installing in a Nested pack, read [docs/setup-and-usage.md](../../docs/setup-and-usage.md).
+
 ## Run
 
 From the repository root:
