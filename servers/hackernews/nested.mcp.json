@@ -1,0 +1,20 @@
+{
+  "name": "hackernews",
+  "serverName": "hackernews",
+  "version": "0.1.0",
+  "description": "MCP server for Hacker News (Firebase and Algolia APIs). Feeds, items, comment trees, users, and search need no credentials; opt-in write tools use the HN web form.",
+  "transport": "stdio",
+  "runtime": {
+    "command": "bunx",
+    "args": ["@nestedme/mcp-hackernews@0.1.0"],
+    "env": {}
+  },
+  "credentials": {
+    "required": {
+      "env": []
+    },
+    "help": "Reads need no credentials. To enable write tools set HN_ENABLE_WRITES=true plus HN_COOKIE, or HN_USERNAME and HN_PASSWORD. Optional env vars: HN_API_BASE_URL, HN_ALGOLIA_BASE_URL, HN_WEB_BASE_URL."
+  },
+  "env": {},
+  "headers": {}
+}

@@ -36,10 +36,6 @@ export function definitionErrors(definition: ServerDefinition): string[] {
   ) {
     errors.push("credentials.help must explain how to set the variables");
   }
-  if (definition.credentials.requiredEnv.length === 0) {
-    errors.push("credentials.requiredEnv must list at least one variable");
-  }
-
   const envDupes = duplicates(definition.credentials.requiredEnv);
   if (envDupes.length > 0) {
     errors.push(`duplicate credential names: ${envDupes.join(", ")}`);

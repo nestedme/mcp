@@ -362,7 +362,34 @@ LinkedIn versioned REST endpoints (`/rest/...`) require an active monthly `Linke
 
 ---
 
-## 5. Verify Your Setup and Troubleshoot
+## 5. Hacker News and Reddit
+
+### Hacker News (`@nestedme/mcp-hackernews`)
+
+Read tools need no key. The server uses the public Firebase and Algolia APIs.
+
+Write tools are off by default. Hacker News has no official write API, so these tools use the web form. They can break when the site changes. To turn them on:
+
+1. Set `HN_ENABLE_WRITES=true`.
+2. Set `HN_COOKIE` to your `user=...` session cookie. Or set `HN_USERNAME` and `HN_PASSWORD`.
+
+### Reddit (`@nestedme/mcp-reddit`)
+
+The server picks the first auth mode that is configured:
+
+1. **User token:** set `REDDIT_ACCESS_TOKEN`.
+2. **Script app (read and write):** set `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USERNAME`, and `REDDIT_PASSWORD`. The server gets and refreshes the token.
+3. **App only (read only):** set `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`.
+
+To get a client id and secret:
+
+1. Open <https://www.reddit.com/prefs/apps> and choose **create another app**.
+2. Choose type **script** (modes 2 and 3). Set the redirect URI to `http://localhost:8080`.
+3. The client id is the text under the app name. The secret is the `secret` field.
+
+Set `REDDIT_USER_AGENT` to a unique string. Reddit blocks generic agents.
+
+## 6. Verify Your Setup and Troubleshoot
 
 1. **Check server readiness (no network call):**
    Call the `server_status` tool on `x` or `linkedin`. Confirm `"ready": true` and `"missingCredentials": []`.

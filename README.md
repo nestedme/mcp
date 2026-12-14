@@ -10,11 +10,13 @@ Each server speaks MCP over stdio. Logs go to stderr. stdout is reserved for pro
 
 ## Servers
 
-| Directory          | Package                  | Command        | Required Credential     | Status                                                               |
-| ------------------ | ------------------------ | -------------- | ----------------------- | -------------------------------------------------------------------- |
-| `servers/x`        | `@nestedme/mcp-x`        | `mcp-x`        | `X_ACCESS_TOKEN`        | 89 X API v2 tools, 7 resources, 6 resource templates, 8 prompts      |
-| `servers/linkedin` | `@nestedme/mcp-linkedin` | `mcp-linkedin` | `LINKEDIN_ACCESS_TOKEN` | 68 LinkedIn REST tools, 5 resources, 6 resource templates, 8 prompts |
-| `servers/youtube`  | `@nestedme/mcp-youtube`  | `mcp-youtube`  | `YOUTUBE_ACCESS_TOKEN`  | Starter (`server_status` only)                                       |
+| Directory            | Package                    | Command          | Required Credential                                             | Status                                                                                       |
+| -------------------- | -------------------------- | ---------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `servers/x`          | `@nestedme/mcp-x`          | `mcp-x`          | `X_ACCESS_TOKEN`                                                | 89 X API v2 tools, 7 resources, 6 resource templates, 8 prompts                              |
+| `servers/linkedin`   | `@nestedme/mcp-linkedin`   | `mcp-linkedin`   | `LINKEDIN_ACCESS_TOKEN`                                         | 68 LinkedIn REST tools, 5 resources, 6 resource templates, 8 prompts                         |
+| `servers/hackernews` | `@nestedme/mcp-hackernews` | `mcp-hackernews` | None for reads. Writes: `HN_ENABLE_WRITES`, `HN_COOKIE`         | 33 Hacker News tools (24 read, 9 opt-in write), 2 resources, 3 resource templates, 6 prompts |
+| `servers/reddit`     | `@nestedme/mcp-reddit`     | `mcp-reddit`     | `REDDIT_ACCESS_TOKEN`, or client id, secret, username, password | 78 Reddit tools, 4 resources, 3 resource templates, 8 prompts                                |
+| `servers/youtube`    | `@nestedme/mcp-youtube`    | `mcp-youtube`    | `YOUTUBE_ACCESS_TOKEN`                                          | Starter (`server_status` only)                                                               |
 
 ## Layout
 

@@ -14,6 +14,21 @@
         "LINKEDIN_ACCESS_TOKEN": "",
         "LINKEDIN_API_VERSION": "202602"
       }
+    },
+    "hackernews": {
+      "command": "bunx",
+      "args": ["@nestedme/mcp-hackernews@0.1.0"],
+      "env": {}
+    },
+    "reddit": {
+      "command": "bunx",
+      "args": ["@nestedme/mcp-reddit@0.1.0"],
+      "env": {
+        "REDDIT_CLIENT_ID": "",
+        "REDDIT_CLIENT_SECRET": "",
+        "REDDIT_USERNAME": "",
+        "REDDIT_PASSWORD": ""
+      }
     }
   }
 }

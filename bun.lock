@@ -24,11 +24,43 @@
         "typescript": "7.0.2",
       },
     },
+    "servers/hackernews": {
+      "name": "@nestedme/mcp-hackernews",
+      "version": "0.1.0",
+      "bin": {
+        "mcp-hackernews": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/server": "2.4.0",
+        "@nestedme/mcp-core": "workspace:*",
+        "zod": "4.6.7",
+      },
+      "devDependencies": {
+        "@types/node": "26.6.11",
+        "typescript": "7.0.2",
+      },
+    },
     "servers/linkedin": {
       "name": "@nestedme/mcp-linkedin",
       "version": "0.1.0",
       "bin": {
         "mcp-linkedin": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/server": "2.4.0",
+        "@nestedme/mcp-core": "workspace:*",
+        "zod": "4.6.7",
+      },
+      "devDependencies": {
+        "@types/node": "26.6.11",
+        "typescript": "7.0.2",
+      },
+    },
+    "servers/reddit": {
+      "name": "@nestedme/mcp-reddit",
+      "version": "0.1.0",
+      "bin": {
+        "mcp-reddit": "dist/index.js",
       },
       "dependencies": {
         "@modelcontextprotocol/server": "2.4.0",
@@ -104,7 +136,11 @@
 
     "@nestedme/mcp-core": ["@nestedme/mcp-core@workspace:packages/core"],
 
+    "@nestedme/mcp-hackernews": ["@nestedme/mcp-hackernews@workspace:servers/hackernews"],
+
     "@nestedme/mcp-linkedin": ["@nestedme/mcp-linkedin@workspace:servers/linkedin"],
+
+    "@nestedme/mcp-reddit": ["@nestedme/mcp-reddit@workspace:servers/reddit"],
 
     "@nestedme/mcp-x": ["@nestedme/mcp-x@workspace:servers/x"],
 

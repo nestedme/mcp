@@ -8,7 +8,16 @@ import { textOf } from "./harness.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-const servers = [
+const servers: {
+  entry: string;
+  envName: string;
+  expectedTools: number;
+  expectedResources: number;
+  expectedTemplates: number;
+  expectedPrompts: number;
+  offlineResourceUri?: string;
+  samplePrompt?: { name: string; arguments: Record<string, string> };
+}[] = [
   {
     entry: "servers/x/src/index.ts",
     envName: "X_ACCESS_TOKEN",
@@ -17,7 +26,10 @@ const servers = [
     expectedTemplates: 6,
     expectedPrompts: 8,
     offlineResourceUri: "x://reference/query-operators",
-    samplePrompt: { name: "draft_post", arguments: { topic: "MCP" } },
+    samplePrompt: {
+      name: "draft_post",
+      arguments: { topic: "MCP", subreddit: "programming" },
+    },
   },
   {
     entry: "servers/linkedin/src/index.ts",
@@ -28,6 +40,29 @@ const servers = [
     expectedPrompts: 8,
     offlineResourceUri: "linkedin://reference/urns-and-scopes",
     samplePrompt: { name: "draft_linkedin_post", arguments: { topic: "MCP" } },
+  },
+  {
+    entry: "servers/hackernews/src/index.ts",
+    envName: "HN_COOKIE",
+    expectedTools: 34,
+    expectedResources: 2,
+    expectedTemplates: 3,
+    expectedPrompts: 6,
+    offlineResourceUri: "hn://reference/search-syntax",
+    samplePrompt: { name: "research_topic", arguments: { topic: "MCP" } },
+  },
+  {
+    entry: "servers/reddit/src/index.ts",
+    envName: "REDDIT_ACCESS_TOKEN",
+    expectedTools: 79,
+    expectedResources: 4,
+    expectedTemplates: 3,
+    expectedPrompts: 8,
+    offlineResourceUri: "reddit://reference/listing-params",
+    samplePrompt: {
+      name: "draft_post",
+      arguments: { topic: "MCP", subreddit: "programming" },
+    },
   },
   {
     entry: "servers/youtube/src/index.ts",

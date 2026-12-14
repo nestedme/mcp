@@ -1,0 +1,26 @@
+{
+  "name": "reddit",
+  "serverName": "reddit",
+  "version": "0.1.0",
+  "description": "MCP server for the Reddit API. Implements tools, resources, and prompts for listings, posts, comments, search, subreddits, users, writes, inbox, multireddits, and moderation.",
+  "transport": "stdio",
+  "runtime": {
+    "command": "bunx",
+    "args": ["@nestedme/mcp-reddit@0.1.0"],
+    "env": {
+      "REDDIT_ACCESS_TOKEN": "${REDDIT_ACCESS_TOKEN}",
+      "REDDIT_CLIENT_ID": "${REDDIT_CLIENT_ID}",
+      "REDDIT_CLIENT_SECRET": "${REDDIT_CLIENT_SECRET}",
+      "REDDIT_USERNAME": "${REDDIT_USERNAME}",
+      "REDDIT_PASSWORD": "${REDDIT_PASSWORD}"
+    }
+  },
+  "credentials": {
+    "required": {
+      "env": []
+    },
+    "help": "Set one auth mode: REDDIT_ACCESS_TOKEN; or REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET + REDDIT_USERNAME + REDDIT_PASSWORD; or REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET only (read-only). Optional env vars: REDDIT_USER_AGENT, REDDIT_API_BASE_URL, REDDIT_AUTH_BASE_URL."
+  },
+  "env": {},
+  "headers": {}
+}
