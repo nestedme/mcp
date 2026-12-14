@@ -20,6 +20,21 @@
       "env": {
         "YOUTUBE_ACCESS_TOKEN": ""
       }
+    },
+    "hackernews": {
+      "command": "bun",
+      "args": ["REPLACE_WITH_REPO_PATH/servers/hackernews/src/index.ts"],
+      "env": {}
+    },
+    "reddit": {
+      "command": "bun",
+      "args": ["REPLACE_WITH_REPO_PATH/servers/reddit/src/index.ts"],
+      "env": {
+        "REDDIT_CLIENT_ID": "",
+        "REDDIT_CLIENT_SECRET": "",
+        "REDDIT_USERNAME": "",
+        "REDDIT_PASSWORD": ""
+      }
     }
   }
 }

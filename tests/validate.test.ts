@@ -21,6 +21,15 @@ describe("definitionErrors", () => {
     expect(errors.join("\n")).toContain("reserved");
   });
 
+  it("accepts a server that needs no required variable", () => {
+    expect(
+      definitionErrors({
+        ...validDefinition,
+        credentials: { requiredEnv: [], help: "No key needed." },
+      }),
+    ).toEqual([]);
+  });
+
   it("validates optionalEnv names and rejects overlap with requiredEnv", () => {
     expect(
       definitionErrors({

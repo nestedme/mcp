@@ -12,6 +12,7 @@ export type QueryValue =
 export type RateLimitSnapshot = {
   limit?: number;
   remaining?: number;
+  used?: number;
   reset?: number;
   retryAfterSeconds?: number;
   updatedAt: string;
@@ -32,6 +33,8 @@ export type HttpRequestOptions = {
   headers?: Record<string, string | undefined>;
   json?: unknown;
   formData?: FormData;
+  /** Sent as application/x-www-form-urlencoded. Undefined values are skipped. */
+  form?: Record<string, string | number | boolean | undefined>;
   binary?: {
     data: Uint8Array;
     contentType: string;
@@ -96,15 +99,29 @@ function parseRetryAfter(value: string | null): number | undefined {
 }
 
 function extractRateLimit(headers: Headers): RateLimitSnapshot | undefined {
-  const limit = parseIntHeader(headers.get("x-rate-limit-limit"));
-  const remaining = parseIntHeader(headers.get("x-rate-limit-remaining"));
-  const reset = parseIntHeader(headers.get("x-rate-limit-reset"));
+  let limit = parseIntHeader(headers.get("x-rate-limit-limit"));
+  let remaining = parseIntHeader(headers.get("x-rate-limit-remaining"));
+  let reset = parseIntHeader(headers.get("x-rate-limit-reset"));
+  // Reddit style: x-ratelimit-remaining / used (floats) and reset in seconds from now.
+  const used = parseIntHeader(headers.get("x-ratelimit-used"));
+  const redditRemaining = parseIntHeader(headers.get("x-ratelimit-remaining"));
+  const redditReset = parseIntHeader(headers.get("x-ratelimit-reset"));
+  if (remaining === undefined && redditRemaining !== undefined) {
+    remaining = redditRemaining;
+  }
+  if (reset === undefined && redditReset !== undefined) {
+    reset = Math.floor(Date.now() / 1000) + redditReset;
+  }
+  if (limit === undefined && used !== undefined && remaining !== undefined) {
+    limit = used + remaining;
+  }
   const retryAfterSeconds = parseRetryAfter(headers.get("retry-after"));
 
   if (
     limit === undefined &&
     remaining === undefined &&
     reset === undefined &&
+    used === undefined &&
     retryAfterSeconds === undefined
   ) {
     return undefined;
@@ -113,6 +130,7 @@ function extractRateLimit(headers: Headers): RateLimitSnapshot | undefined {
   return {
     ...(limit !== undefined ? { limit } : {}),
     ...(remaining !== undefined ? { remaining } : {}),
+    ...(used !== undefined ? { used } : {}),
     ...(reset !== undefined ? { reset } : {}),
     ...(retryAfterSeconds !== undefined ? { retryAfterSeconds } : {}),
     updatedAt: new Date().toISOString(),
@@ -225,6 +243,17 @@ export class HttpClient {
       let body: RequestInit["body"] | undefined;
       if (options.formData !== undefined) {
         body = options.formData;
+      } else if (options.form !== undefined) {
+        const params = new URLSearchParams();
+        for (const [key, value] of Object.entries(options.form)) {
+          if (value !== undefined) {
+            params.set(key, String(value));
+          }
+        }
+        if (!headers.has("Content-Type")) {
+          headers.set("Content-Type", "application/x-www-form-urlencoded");
+        }
+        body = params.toString();
       } else if (options.binary !== undefined) {
         headers.set("Content-Type", options.binary.contentType);
         body = new Uint8Array(options.binary.data);
